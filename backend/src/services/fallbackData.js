@@ -283,6 +283,10 @@ function chooseTemplate({ profile, theme, dayIndex, isArrival }) {
   return profile?.defaultTemplates?.[(dayIndex + 1) % profile.defaultTemplates.length] || "culture";
 }
 
+function article(word) {
+  return /^[aeiou]/i.test(word) ? "An" : "A";
+}
+
 function chooseThemeForDay(themes, index) {
   return themes[index % themes.length];
 }
@@ -324,7 +328,7 @@ export function buildFallbackItinerary(input, mode = "generate", request = "") {
           ? `A gentle first day in ${area} with enough structure to feel exciting but not exhausting after arrival.`
           : template === "nightlife"
             ? `A later-start day through ${area} that builds naturally toward dinner, bars, live music, or a memorable evening scene.`
-            : `A ${theme.toLowerCase()}-driven day centered on ${area}, using a ${template} rhythm instead of a rigid template.`,
+            : `${article(theme)} ${theme.toLowerCase()}-driven day centered on ${area}, using a ${template} rhythm instead of a rigid template.`,
       weatherHint:
         theme === "Nature"
           ? `If weather turns, swap the outdoor block for an indoor cultural stop near ${area}.`
